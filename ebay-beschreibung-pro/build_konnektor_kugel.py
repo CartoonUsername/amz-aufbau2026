@@ -91,9 +91,10 @@ build("beschreibung-kugel.html",
         ("Oberfläche", "hochglänzend"),
         ("Durchmesser", "ca. 25 mm"),
         ("Gewindebohrungen", "M8, auf drei Achsen angeordnet"),
+        ("Menge wählbar", "1 · 10 · 20 · 30 Stück"),
         ("Zustand", "Neu")])
   + p("Bitte vergleiche Durchmesser und Gewinde vor dem Kauf mit deinem Möbel. Eine 100-%ige Passgenauigkeit zu allen Originalteilen können wir nicht zusichern, geringe Fertigungstoleranzen sind möglich.", "12.5px", MUTED, "8px")
-  + p("<b>Lieferumfang:</b> 1 Stück Kugel. <b>Nicht enthalten:</b> Konnektoren, Rohre, Werkzeug.")
+  + p("<b>Lieferumfang:</b> Kugel(n) in der gewählten Menge. <b>Nicht enthalten:</b> Konnektoren, Rohre, Werkzeug.")
   + p("<b>Größere Mengen:</b> auf Anfrage möglich. Bitte senden Sie uns dazu eine Nachricht.", "13px", "#222222", "6px")),
  wrap(title("Ball, compatible with USM Haller", "Replacement ball for joining tubes", "New")
   + notice("Important notice:", NOTE_EN)
@@ -103,7 +104,8 @@ build("beschreibung-kugel.html",
         ("Finish", "high gloss"),
         ("Diameter", "ca. 25 mm"),
         ("Threaded holes", "M8, arranged on three axes"),
+        ("Quantity", "1 · 10 · 20 · 30 pieces"),
         ("Condition", "New")])
   + p("Please compare diameter and thread with your furniture before purchase. We cannot guarantee a 100% fit with all original parts; minor manufacturing tolerances are possible.", "12.5px", MUTED, "8px")
-  + p("<b>Included:</b> 1 ball. <b>Not included:</b> connectors, tubes, tools.")
+  + p("<b>Included:</b> ball(s) in the selected quantity. <b>Not included:</b> connectors, tubes, tools.")
   + p("<b>Larger quantities:</b> available on request. Please send us a message.", "13px", "#222222", "6px")))
