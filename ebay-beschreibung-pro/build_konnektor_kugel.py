@@ -49,6 +49,35 @@ def bar(t):
 NOTE_DE = "Dieses Produkt stammt von einem Drittanbieter und ist <b>kein Original</b> von USM Haller. „USM Haller“ ist eine geschützte Marke der USM U. Schärer Söhne AG und wird hier ausschließlich genannt, um die Kompatibilität zu beschreiben. Wir sind kein Vertriebspartner von USM. Original-Teile erhältst du beim Hersteller selbst oder bei dessen autorisierten Händlern."
 NOTE_EN = "This product comes from a third-party supplier and is <b>not an original</b> USM Haller part. “USM Haller” is a protected trademark of USM U. Schärer Söhne AG and is mentioned here only to describe compatibility. We are not a distributor of USM. Original parts are available from the manufacturer itself or from its authorised dealers."
 
+
+# ---------- Querverweise (eigene eBay-Angebote) ----------
+LINKS = {
+ "konnektor": "https://www.ebay.de/itm/267863247783?var=567827373072",
+ "rohre":     "https://www.ebay.de/itm/267813287283",
+ "rolle":     "https://www.ebay.de/itm/267842490118",
+ "platte":    "https://www.ebay.de/itm/267818749462",
+}
+NAMES = {
+ "konnektor": ("Konnektor", "Connector"),
+ "rohre":     ("Rohre", "Tubes"),
+ "rolle":     ("Führungsrolle", "Guide roller"),
+ "platte":    ("Tischplatte", "Table top"),
+}
+# Hauptbild-URLs (i.ebayimg.com, s-l1600); ohne URL erscheint nur der Textlink
+IMGS = {}
+
+def tiles(keys, lang):
+    cells = ""
+    for k in keys:
+        name = NAMES[k][0 if lang == "de" else 1]
+        img = (f'<img src="{IMGS[k]}" alt="{name}" style="width:100%;max-width:170px;height:auto;border:1px solid {LINE};display:block;margin:0 auto 6px;">'
+               if k in IMGS else "")
+        cells += (f'<td style="width:25%;padding:6px;text-align:center;vertical-align:top;">'
+                  f'<a href="{LINKS[k]}" style="color:{NAVY};text-decoration:none;font-weight:bold;font-size:13px;">{img}{name}</a></td>')
+    head = "Passend dazu aus unserem Angebot" if lang == "de" else "Matching items from our shop"
+    return (f'<div style="font-size:15px;font-weight:bold;color:{NAVY};margin:14px 0 6px;padding-bottom:4px;border-bottom:2px solid {NAVY};">{head}</div>'
+            f'<table style="width:100%;border-collapse:collapse;margin:0 0 8px;"><tr>{cells}</tr></table>')
+
 def build(name, de, en):
     code = ("<!-- ===== DEUTSCH ===== -->\n" + bar("Deutsch") + "\n" + de + "\n\n<div style=\"height:18px;\"></div>\n"
             "<!-- ===== ENGLISH ===== -->\n" + bar("English") + "\n" + en + "\n")
@@ -95,7 +124,8 @@ build("beschreibung-kugel.html",
         ("Zustand", "Neu")])
   + p("Bitte vergleiche Durchmesser und Gewinde vor dem Kauf mit deinem Möbel. Eine 100-%ige Passgenauigkeit zu allen Originalteilen können wir nicht zusichern, geringe Fertigungstoleranzen sind möglich.", "12.5px", MUTED, "8px")
   + p("<b>Lieferumfang:</b> Kugel(n) in der gewählten Menge. <b>Nicht enthalten:</b> Konnektoren, Rohre, Werkzeug.")
-  + p("<b>Größere Mengen:</b> auf Anfrage möglich. Bitte senden Sie uns dazu eine Nachricht.", "13px", "#222222", "6px")),
+  + p("<b>Größere Mengen:</b> auf Anfrage möglich. Bitte senden Sie uns dazu eine Nachricht.", "13px", "#222222", "6px")
+  + tiles(["konnektor","rohre","rolle","platte"], "de")),
  wrap(title("Ball, compatible with USM Haller", "Replacement ball for joining tubes", "New")
   + notice("Important notice:", NOTE_EN)
   + kv([("Item", "Ball (corner joint) for tubes"),
@@ -108,4 +138,5 @@ build("beschreibung-kugel.html",
         ("Condition", "New")])
   + p("Please compare diameter and thread with your furniture before purchase. We cannot guarantee a 100% fit with all original parts; minor manufacturing tolerances are possible.", "12.5px", MUTED, "8px")
   + p("<b>Included:</b> ball(s) in the selected quantity. <b>Not included:</b> connectors, tubes, tools.")
-  + p("<b>Larger quantities:</b> available on request. Please send us a message.", "13px", "#222222", "6px")))
+  + p("<b>Larger quantities:</b> available on request. Please send us a message.", "13px", "#222222", "6px")
+  + tiles(["konnektor","rohre","rolle","platte"], "en")))
