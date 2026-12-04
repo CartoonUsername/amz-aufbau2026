@@ -63,20 +63,35 @@ NAMES = {
  "rolle":     ("Führungsrolle", "Guide roller"),
  "platte":    ("Tischplatte", "Table top"),
 }
-# Hauptbild-URLs (i.ebayimg.com, s-l1600); ohne URL erscheint nur der Textlink
-IMGS = {}
+# Bild-Basis: Bilder müssen öffentlich per https erreichbar sein (z. B. eBay-Bilderhosting); Dateien liegen in querverweis/
+import base64, os, sys
+IMG_BASE = os.environ.get("IMG_BASE", "https://raw.githubusercontent.com/CartoonUsername/amz-aufbau2026/claude/sweet-hypatia-0yzrx9/ebay-beschreibung-pro/querverweis")
+PREVIEW = os.environ.get("PREVIEW") == "1"
+SUB = {"konnektor": ("Verbindet Rohr und Kugel", "Joins tube and ball"),
+       "rohre": ("Verchromte Rohre, drei Längen", "Chrome tubes, three lengths"),
+       "rolle": ("Rolle mit Metallhalterung", "Roller with metal bracket"),
+       "platte": ("Beschichtete Tischplatte", "Coated table top")}
+
+def img_src(k):
+    if PREVIEW:
+        return "data:image/jpeg;base64," + base64.b64encode(open(f"querverweis/{k}.jpg", "rb").read()).decode()
+    return f"{IMG_BASE}/{k}.jpg"
 
 def tiles(keys, lang):
-    cells = ""
-    for k in keys:
-        name = NAMES[k][0 if lang == "de" else 1]
-        img = (f'<img src="{IMGS[k]}" alt="{name}" style="width:100%;max-width:170px;height:auto;border:1px solid {LINE};display:block;margin:0 auto 6px;">'
-               if k in IMGS else "")
-        cells += (f'<td style="width:25%;padding:6px;text-align:center;vertical-align:top;">'
-                  f'<a href="{LINKS[k]}" style="color:{NAVY};text-decoration:none;font-weight:bold;font-size:13px;">{img}{name}</a></td>')
+    i = 0 if lang == "de" else 1
+    cta = "Zum Angebot" if lang == "de" else "View item"
     head = "Passend dazu aus unserem Angebot" if lang == "de" else "Matching items from our shop"
-    return (f'<div style="font-size:15px;font-weight:bold;color:{NAVY};margin:14px 0 6px;padding-bottom:4px;border-bottom:2px solid {NAVY};">{head}</div>'
-            f'<table style="width:100%;border-collapse:collapse;margin:0 0 8px;"><tr>{cells}</tr></table>')
+    cards = ""
+    for k in keys:
+        name = NAMES[k][i]
+        cards += (f'<div style="display:inline-block;vertical-align:top;width:47%;min-width:150px;margin:0 1% 14px;text-align:center;box-sizing:border-box;">'
+                  f'<a href="{LINKS[k]}" target="_blank" style="text-decoration:none;color:{NAVY};display:block;">'
+                  f'<img src="{img_src(k)}" alt="{name}" width="250" style="width:100%;max-width:250px;height:auto;border:1px solid {LINE};display:block;margin:0 auto 8px;"></a>'
+                  f'<div style="font-size:15px;font-weight:bold;color:{NAVY};">{name}</div>'
+                  f'<div style="font-size:12.5px;color:{MUTED};margin:0 0 8px;">{SUB[k][i]}</div>'
+                  f'<a href="{LINKS[k]}" target="_blank" style="display:inline-block;background:{NAVY};color:#ffffff;font-size:13px;font-weight:bold;text-decoration:none;padding:8px 18px;border-radius:3px;">{cta} &rsaquo;</a></div>')
+    return (f'<div style="font-size:16px;font-weight:bold;color:{NAVY};margin:18px 0 10px;padding-bottom:5px;border-bottom:2px solid {NAVY};">{head}</div>'
+            f'<div style="text-align:center;">{cards}</div>')
 
 def build(name, de, en):
     code = ("<!-- ===== DEUTSCH ===== -->\n" + bar("Deutsch") + "\n" + de + "\n\n<div style=\"height:18px;\"></div>\n"
