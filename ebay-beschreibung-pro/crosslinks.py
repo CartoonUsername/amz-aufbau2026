@@ -8,7 +8,7 @@ LINKS = {
  "rohre":     "https://www.ebay.de/itm/267813287283",
  "rolle":     "https://www.ebay.de/itm/267842490118",
  "platte":    "https://www.ebay.de/itm/267818749462",
- "kugel":     os.environ.get("KUGEL_URL", ""),   # nach dem Freischalten eintragen
+ "kugel":     os.environ.get("KUGEL_URL", "https://www.ebay.de/itm/267863306648"),   # nach dem Freischalten eintragen
 }
 NAMES = {"konnektor": ("Konnektor", "Connector"), "rohre": ("Rohre", "Tubes"),
          "rolle": ("Führungsrolle", "Guide roller"), "platte": ("Tischplatte", "Table top"),
